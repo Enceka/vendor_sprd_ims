@@ -1,0 +1,6 @@
+type sprd_operator_name_service, service_manager_type;
+
+# SprdRadioInteractorService looks up "ions_ex" on every network indication.
+# The service is never published here, so the lookup returns null either way;
+# keep it silent and avoid servicemanager trying to start it lazily.
+dontaudit radio sprd_operator_name_service:service_manager find;
